@@ -1,0 +1,130 @@
+/* frontend/src/components/ResultCard.css */
+
+.result-card {
+  background: var(--color-bg-white);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--color-shadow);
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-top: 6px solid var(--color-border); /* Default top accent */
+  transition: all 0.3s ease;
+}
+
+.result-card h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.result-card .probability {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 10px 0;
+  color: var(--color-text-light); /* Default color */
+}
+
+.result-card .risk-level-display {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin: 15px 0;
+  display: inline-block;
+  color: #fff;
+  background-color: #9CA3AF; /* Default background */
+}
+
+.result-card .risk-message {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 450px;
+  margin: 10px auto 0;
+  color: var(--color-text-light);
+}
+
+/* --- Dynamic Colors --- */
+
+/* 1. Low Risk (Green) */
+.result-card.risk-low { border-top-color: var(--color-secondary); }
+.result-card.risk-low .probability { color: var(--color-secondary); }
+.result-card.risk-low .risk-level-display { background-color: var(--color-secondary); }
+
+/* 2. Borderline (Yellow/Orange) */
+.result-card.risk-borderline { border-top-color: #f39c12; }
+.result-card.risk-borderline .probability { color: #f39c12; }
+.result-card.risk-borderline .risk-level-display { background-color: #f39c12; }
+
+/* 3. High (Red) */
+.result-card.risk-high { border-top-color: #e74c3c; }
+.result-card.risk-high .probability { color: #e74c3c; }
+.result-card.risk-high .risk-level-display { background-color: #e74c3c; }
+
+/* 4. Very High (Dark Red) */
+.result-card.risk-very-high { border-top-color: #c0392b; }
+.result-card.risk-very-high .probability { color: #c0392b; }
+.result-card.risk-very-high .risk-level-display { background-color: #c0392b; }
+
+/* 5. Critical (Professional Deep Red) */
+.result-card.risk-critical { 
+  border-top-color: #9b2015; 
+}
+.result-card.risk-critical .probability { color: #9b2015; }
+.result-card.risk-critical .risk-level-display { background-color: #9b2015; }
+
+
+/* --- EMERGENCY BUTTON STYLES --- */
+.emergency-button-container {
+  border-top: 1px solid rgba(155, 32, 21, 0.2);
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.emergency-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  
+  background-color: #c0392b; /* Deep, serious red */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  animation: pulse-red 2s infinite; /* Make it pulse to grab attention */
+}
+
+.emergency-button:hover {
+  background-color: #9b2015; /* Darker red */
+}
+
+.geo-error {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #c0392b;
+  margin-top: 12px;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+/* A simple pulse animation for critical risk */
+@keyframes pulse-red {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.7);
+  }
+  70% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 10px rgba(192, 57, 43, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(192, 57, 43, 0);
+  }
+}

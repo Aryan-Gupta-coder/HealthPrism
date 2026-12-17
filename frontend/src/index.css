@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* frontend/src/index.css */
+
+/* --- 1. THE FIX FOR HORIZONTAL SCROLLING --- */
+html {
+  box-sizing: border-box;
+}
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+/* --- END OF FIX --- */
+
+
+/* Import clean, tech-forward fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;600;700&display=swap');
+
+:root {
+  --color-primary: #4F6BED;       /* Requested Blue */
+  --color-primary-dark: #3A55D1;
+  
+  --color-success: #10B981;       /* Semantic Green */
+  --color-warning: #F59E0B;       /* Semantic Yellow */
+  --color-danger:  #EF4444;       /* Semantic Red */
+  
+  --color-text: #1F2937;          /* Gray 800 */
+  --color-text-light: #6B7280;    /* Gray 500 */
+  
+  --color-bg: #F3F4F6;            /* Light gray background */
+  --color-bg-white: #ffffff;
+  --color-border: #E5E7EB;        /* Subtle Border */
+  --color-sidebar: #ffffff;
+}
+
+[data-theme='dark'] {
+  --color-primary: #637CFF;
+  --color-primary-dark: #4F6BED;
+  
+  --color-text: #F9FAFB;
+  --color-text-light: #9CA3AF;
+  
+  --color-bg: #111827;            /* Dark mode bg */
+  --color-bg-white: #1F2937;      /* Dark mode card */
+  --color-border: #374151;
+  --color-sidebar: #1F2937;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='dark'] .glass-panel {
+  background: rgba(31, 41, 55, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- Base Setup --- */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  overflow-x: hidden; /* This prevents the horizontal scrollbar */
+}
+
+body {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Layout --- */
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  width: 100%; 
+  overflow-y: auto;   /* Allow vertical scrolling */
+  overflow-x: hidden; /* Keep horizontal scrolling disabled */
+}
+
+/* --- Navbar --- */
+.navbar-header { 
+  background-color: var(--color-bg-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+.navbar-container {
+  padding: 1rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box; 
+}
+.navbar-links a {
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+  margin: 0 1rem;
+  transition: color 0.3s ease;
+}
+.navbar-links a:hover {
+  color: var(--color-primary);
+}
+.navbar-links a.active {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 2px;
+}
+.navbar-button-primary {
+  background: var(--gradient-ai);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+.navbar-button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+}
+.navbar-button-secondary {
+  font-weight: 500;
+  text-decoration: none;
+  margin: 0 1rem;
+  transition: color 0.3s ease;
+  color: var(--color-text);
+  background: var(--color-bg-white);
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+.navbar-button-secondary:hover {
+  color: var(--color-primary);
+}
+
+/* --- Footer --- */
+.footer-container {
+  width: 100%;
+  background-color: var(--color-bg); 
+  border-top: 1px solid var(--color-border); 
+  margin-top: auto; 
+  padding-top: 40px; 
+}
+.footer-content {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px; 
+}
+.footer-column h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text); 
+  margin-bottom: 16px; 
+}
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text); 
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.footer-mission {
+  font-size: 0.9rem;
+  color: var(--color-text-light); 
+  line-height: 1.6;
+  max-width: 300px;
+}
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-links a {
+  color: var(--color-text-light); 
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover {
+  color: var(--color-primary); 
+}
+.footer-social-icons {
+  display: flex;
+  gap: 20px;
+}
+.footer-social-icons a {
+  font-size: 1.5rem;
+  color: var(--color-text-light);
+  transition: color 0.2s;
+}
+.footer-social-icons a:hover {
+  color: var(--color-primary);
+}
+.footer-bottom-bar {
+  width: 100%;
+  max-width: 1280px;
+  margin: 24px auto 0; 
+  padding: 16px 24px; 
+  border-top: 1px solid var(--color-border); 
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-light);
+}
+
+/* --- Smooth Entrance Animation --- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,17 @@
+flask
+flask-cors
+pandas
+joblib
+scikit-learn
+requests
+python-dotenv
+vaderSentiment
+urllib3
+gunicorn
+numpy
+scipy
+pymongo
+pyjwt
+bcrypt
+openai
+chromadb
